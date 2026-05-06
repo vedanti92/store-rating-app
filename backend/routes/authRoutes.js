@@ -1,13 +1,11 @@
 import express from "express";
+import authMiddleware from "../middleware/authMiddleware";
+import { register, login, changePassword } from "../controllers/authController";
 
 const router = express.Router();
 
-const register = (req, res) => res.json({ message: "register" });
-const login = (req, res) => res.json({ message: "login" });
-const changePassword = (req, res) => res.json({ message: "change password" });
-
 router.post("/register", register);
 router.post("/login", login);
-router.patch("/change-password", changePassword);
+router.patch("/change-password", authMiddleware, changePassword);
 
 export default router;
