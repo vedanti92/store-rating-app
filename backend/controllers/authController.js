@@ -66,3 +66,31 @@ const login = async (req, res) => {
     return res.status(500).json({ message: "Server error" });
   }
 };
+
+const changePassword = async (req, res) => {
+  try {
+    const { email, oldPassword, newPassword } = req.body;
+    const [rows] = await pool.query("SELECT * FROM users WHERE email = ?", [
+      email,
+    ]);
+    if (rows.length === 0) {
+      return res.status(400).json({ message: "User not found" });
+    }
+    const user = rows[0];
+    const isMatch = await bcryptjs.compare(oldPassword, user.password);
+    if (!isMatch) {
+      return res.status(400).json({ message: "Old password is incorrect" });
+    }
+    const hashedNewPassword = await bcryptjs.hash(newPassword, 10);
+    await pool.query("UPDATE users SET password = ? WHERE email = ?", [
+      hashedNewPassword,
+      email,
+    ]);
+    return res.status(200).json({ message: "Password changed successfully" });
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ message: "Server error" });
+  }
+};
+
+export { register, login, changePassword };
