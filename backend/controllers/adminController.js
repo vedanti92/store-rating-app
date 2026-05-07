@@ -37,14 +37,18 @@ const addUser = async (req, res) => {
       "SELECT * FROM users WHERE email = ?",
       [email],
     );
+
     if (existingUser.length > 0) {
       return res.status(400).json({ message: "Email already exists" });
     }
+
     const hashedPassword = await bcryptjs.hash(password, 10);
+
     await pool.query(
       "INSERT INTO users (name, email, password, address, role) VALUES (?, ?, ?, ?, ?)",
       [name, email, hashedPassword, address, role],
     );
+
     return res.status(201).json({ message: "User added successfully" });
   } catch (error) {
     console.error("Error adding user:", error);
@@ -57,6 +61,7 @@ const getUsers = async (req, res) => {
     const [users] = await pool.query(
       "SELECT id, name, email, address, role FROM users",
     );
+
     return res.status(200).json(users);
   } catch (error) {
     console.error("Error fetching users:", error);
@@ -71,9 +76,11 @@ const getUserById = async (req, res) => {
       "SELECT id, name, email, address, role FROM users WHERE id = ?",
       [id],
     );
+
     if (user.length === 0) {
       return res.status(404).json({ message: "User not found" });
     }
+
     return res.status(200).json(user[0]);
   } catch (error) {
     console.error("Error fetching user:", error);
@@ -81,7 +88,43 @@ const getUserById = async (req, res) => {
   }
 };
 
-const addStore = async (req, res) => {};
-const getStores = async (req, res) => {};
+const addStore = async (req, res) => {
+  const { name, email, address, owner_id } = req.body;
+
+  if (!name || !email || !address || !owner_id) {
+    return res.status(400).json({ message: "All fields are required" });
+  }
+  try {
+    const [existingStore] = await pool.query(
+      "SELECT * FROM stores WHERE email = ?",
+      [email],
+    );
+
+    if (existingStore.length > 0) {
+      return res.status(400).json({ message: "Store already exists" });
+    }
+
+    await pool.query(
+      "INSERT INTO stores (name, email, address, owner_id) VALUES (?, ?, ?, ?)",
+      [name, email, address, owner_id],
+    );
+
+    return res.status(201).json({ message: "Store added successfully" });
+  } catch (error) {
+    console.error("Error adding store:", error);
+    return res.status(500).json({ message: "Server error" });
+  }
+};
+
+const getStores = async (req, res) => {
+  try {
+    const [stores] = await pool.query("SELECT * FROM stores");
+
+    return res.status(200).json(stores);
+  } catch (error) {
+    console.error("Error fetching stores:", error);
+    return res.status(500).json({ message: "Server error" });
+  }
+};
 
 export { dashboard, addUser, getUsers, getUserById, addStore, getStores };
