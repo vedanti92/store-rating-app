@@ -1,12 +1,15 @@
 import express from "express";
+import {
+  getStores,
+  addRating,
+  updateRating,
+} from "../controllers/userController.js";
+import authMiddleware from "../middleware/authMiddleware.js";
 
 const router = express.Router();
 
-const stores = (req, res) => res.json({ message: "stores" });
-const ratings = (req, res) => res.json({ message: "ratings" });
-
-router.get("/stores", stores);
-router.post("/ratings", ratings);
-router.patch("/ratings/:storeId", ratings);
+router.get("/stores", authMiddleware, getStores);
+router.post("/ratings", authMiddleware, addRating);
+router.patch("/ratings/:storeId", authMiddleware, updateRating);
 
 export default router;
