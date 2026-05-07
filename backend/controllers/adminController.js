@@ -25,6 +25,7 @@ const dashboard = async (req, res) => {
     return res.status(500).json({ message: "Server error" });
   }
 };
+
 const addUser = async (req, res) => {
   const { name, email, password, address, role } = req.body;
   if (!name || !email || !password || !address || !role) {
@@ -50,8 +51,36 @@ const addUser = async (req, res) => {
     return res.status(500).json({ message: "Server error" });
   }
 };
-const getUsers = async (req, res) => {};
-const getUserById = async (req, res) => {};
+
+const getUsers = async (req, res) => {
+  try {
+    const [users] = await pool.query(
+      "SELECT id, name, email, address, role FROM users",
+    );
+    return res.status(200).json(users);
+  } catch (error) {
+    console.error("Error fetching users:", error);
+    return res.status(500).json({ message: "Server error" });
+  }
+};
+
+const getUserById = async (req, res) => {
+  const { id } = req.params;
+  try {
+    const [user] = await pool.query(
+      "SELECT id, name, email, address, role FROM users WHERE id = ?",
+      [id],
+    );
+    if (user.length === 0) {
+      return res.status(404).json({ message: "User not found" });
+    }
+    return res.status(200).json(user[0]);
+  } catch (error) {
+    console.error("Error fetching user:", error);
+    return res.status(500).json({ message: "Server error" });
+  }
+};
+
 const addStore = async (req, res) => {};
 const getStores = async (req, res) => {};
 
