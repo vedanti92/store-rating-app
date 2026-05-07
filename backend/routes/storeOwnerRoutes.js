@@ -1,9 +1,9 @@
 import express from "express";
+import { dashboard } from "../controllers/storeOwnerController.js";
+import authMiddleware from "../middleware/authMiddleware.js";
 
 const router = express.Router();
 
-const dashboard = (req, res) => res.json({ message: "dashboard" });
-
-router.get("/dashboard", dashboard);
+router.get("/dashboard", authMiddleware, dashboard);
 
 export default router;
