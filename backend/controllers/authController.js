@@ -5,7 +5,8 @@ import jwt from "jsonwebtoken";
 
 const register = async (req, res) => {
   try {
-    const { name, email, password, address, role } = req.body;
+    const { name, email, password, address } = req.body;
+    const role = "user";
 
     const [rows] = await pool.query("SELECT * FROM users WHERE email = ?", [
       email,
