@@ -1,16 +1,22 @@
 import express from "express";
+import authMiddleware from "../middleware/authMiddleware.js";
+import roleMiddleware from "../middleware/roleMiddleware.js";
+import {
+  dashboard,
+  addUser,
+  getUsers,
+  getUserById,
+  addStore,
+  getStores,
+} from "../controllers/adminController.js";
 
 const router = express.Router();
 
-const dashboard = (req, res) => res.json({ message: "dashboard" });
-const users = (req, res) => res.json({ message: "users" });
-const stores = (req, res) => res.json({ message: "stores" });
-
-router.get("/dashboard", dashboard);
-router.post("/users", users);
-router.get("/users", users);
-router.get("/users/:id", users);
-router.post("/stores", stores);
-router.get("/stores", stores);
+router.get("/dashboard", authMiddleware, roleMiddleware("admin"), dashboard);
+router.post("/users", authMiddleware, roleMiddleware("admin"), addUser);
+router.get("/users", authMiddleware, roleMiddleware("admin"), getUsers);
+router.get("/users/:id", authMiddleware, roleMiddleware("admin"), getUserById);
+router.post("/stores", authMiddleware, roleMiddleware("admin"), addStore);
+router.get("/stores", authMiddleware, roleMiddleware("admin"), getStores);
 
 export default router;

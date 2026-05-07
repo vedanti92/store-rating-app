@@ -1,0 +1,58 @@
+import pool from "../config/db.js";
+import bcryptjs from "bcryptjs";
+
+const dashboard = async (req, res) => {
+  try {
+    const [users] = await pool.query(
+      "SELECT COUNT(*) AS total_users FROM users",
+    );
+
+    const [stores] = await pool.query(
+      "SELECT COUNT(*) AS total_stores FROM stores",
+    );
+
+    const [ratings] = await pool.query(
+      "SELECT COUNT(*) AS total_ratings FROM ratings",
+    );
+
+    return res.status(200).json({
+      totalUsers: users[0].total_users,
+      totalStores: stores[0].total_stores,
+      totalRatings: ratings[0].total_ratings,
+    });
+  } catch (error) {
+    console.error("Error fetching dashboard data:", error);
+    return res.status(500).json({ message: "Server error" });
+  }
+};
+const addUser = async (req, res) => {
+  const { name, email, password, address, role } = req.body;
+  if (!name || !email || !password || !address || !role) {
+    return res.status(400).json({ message: "All fields are required" });
+  }
+
+  try {
+    const [existingUser] = await pool.query(
+      "SELECT * FROM users WHERE email = ?",
+      [email],
+    );
+    if (existingUser.length > 0) {
+      return res.status(400).json({ message: "Email already exists" });
+    }
+    const hashedPassword = await bcryptjs.hash(password, 10);
+    await pool.query(
+      "INSERT INTO users (name, email, password, address, role) VALUES (?, ?, ?, ?, ?)",
+      [name, email, hashedPassword, address, role],
+    );
+    return res.status(201).json({ message: "User added successfully" });
+  } catch (error) {
+    console.error("Error adding user:", error);
+    return res.status(500).json({ message: "Server error" });
+  }
+};
+const getUsers = async (req, res) => {};
+const getUserById = async (req, res) => {};
+const addStore = async (req, res) => {};
+const getStores = async (req, res) => {};
+
+export { dashboard, addUser, getUsers, getUserById, addStore, getStores };

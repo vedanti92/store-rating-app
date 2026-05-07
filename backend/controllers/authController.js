@@ -69,9 +69,11 @@ const login = async (req, res) => {
 
 const changePassword = async (req, res) => {
   try {
-    const { email, oldPassword, newPassword } = req.body;
-    const [rows] = await pool.query("SELECT * FROM users WHERE email = ?", [
-      email,
+    const { oldPassword, newPassword } = req.body;
+    const userId = req.user.id;
+
+    const [rows] = await pool.query("SELECT * FROM users WHERE id = ?", [
+      userId,
     ]);
     if (rows.length === 0) {
       return res.status(400).json({ message: "User not found" });
@@ -82,9 +84,9 @@ const changePassword = async (req, res) => {
       return res.status(400).json({ message: "Old password is incorrect" });
     }
     const hashedNewPassword = await bcryptjs.hash(newPassword, 10);
-    await pool.query("UPDATE users SET password = ? WHERE email = ?", [
+    await pool.query("UPDATE users SET password = ? WHERE id = ?", [
       hashedNewPassword,
-      email,
+      userId,
     ]);
     return res.status(200).json({ message: "Password changed successfully" });
   } catch (error) {
