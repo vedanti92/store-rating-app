@@ -117,10 +117,10 @@ const getUserById = async (req, res) => {
 
     if (user[0].role === "store_owner") {
       const [result] = await pool.query(
-        "SELECT ROUND(AVG(ratings.rating), 1) AS average_rating FROM ratings JOIN stores ON ratings.store_id = stores.id WHERE stores.owner_id = ?",
+        "SELECT ROUND(AVG(ratings.rating), 1) AS averageRating FROM ratings JOIN stores ON ratings.store_id = stores.id WHERE stores.owner_id = ?",
         [id],
       );
-      user[0].average_rating = result[0].average_rating;
+      user[0].averageRating = result[0].averageRating;
     }
 
     return res.status(200).json(user[0]);
@@ -168,7 +168,7 @@ const getStores = async (req, res) => {
   const { name, email, address, sortBy, order } = req.query;
 
   let query =
-    "SELECT stores.id, stores.name, stores.email, stores.address, ROUND(AVG(ratings.rating), 1) AS average_rating FROM stores LEFT JOIN ratings ON ratings.store_id = stores.id WHERE 1=1";
+    "SELECT stores.id, stores.name, stores.email, stores.address, ROUND(AVG(ratings.rating), 1) AS averageRating FROM stores LEFT JOIN ratings ON ratings.store_id = stores.id WHERE 1=1";
 
   const params = [];
 
@@ -187,7 +187,7 @@ const getStores = async (req, res) => {
 
   query += " GROUP BY stores.id";
 
-  const allowedFields = ["name", "email", "address", "average_rating"];
+  const allowedFields = ["name", "email", "address", "averageRating"];
 
   if (sortBy && allowedFields.includes(sortBy)) {
     query += ` ORDER BY ${sortBy} ${order === "desc" ? "DESC" : "ASC"}`;
