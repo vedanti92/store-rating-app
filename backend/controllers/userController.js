@@ -5,7 +5,7 @@ const getStores = async (req, res) => {
   const userId = req.user.id;
 
   let query =
-    "SELECT stores.id, stores.name, stores.address, ROUND(AVG(ratings.rating), 1) AS average_rating, MAX(CASE WHEN ratings.user_id = ? THEN ratings.rating END) AS user_rating FROM stores LEFT JOIN ratings ON ratings.store_id = stores.id WHERE 1=1";
+    "SELECT stores.id, stores.name, stores.address, ROUND(AVG(ratings.rating), 1) AS averageRating, MAX(CASE WHEN ratings.user_id = ? THEN ratings.rating END) AS userRating FROM stores LEFT JOIN ratings ON ratings.store_id = stores.id WHERE 1=1";
 
   const params = [userId];
 
@@ -20,7 +20,7 @@ const getStores = async (req, res) => {
 
   query += " GROUP BY stores.id";
 
-  const allowedFields = ["name", "address", "average_rating"];
+  const allowedFields = ["name", "address", "averageRating"];
 
   if (sortBy && allowedFields.includes(sortBy)) {
     query += ` ORDER BY ${sortBy} ${order === "desc" ? "DESC" : "ASC"}`;

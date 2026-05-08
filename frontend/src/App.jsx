@@ -11,10 +11,12 @@ import UserChangePassword from "./pages/user/UserChangePassword";
 import StoreOwnerDashboard from "./pages/storeowner/StoreOwnerDashboard";
 import StoreOwnerChangePassword from "./pages/storeowner/StoreOwnerChangePassword";
 import Navbar from "./components/Navbar";
+import { Toaster } from "react-hot-toast";
 
 function App() {
   return (
     <>
+      <Toaster position="top-center" />
       <Navbar />
       <Routes>
         {/* Authentication Routes */}
