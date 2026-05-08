@@ -27,7 +27,7 @@ const Register = () => {
     try {
       const res = await API.post("/auth/register", formData);
 
-      setSuccess("Registration successful! You can now login.");
+      setSuccess(res.data.message || "Registration successful");
 
       setTimeout(() => {
         navigate("/login");
