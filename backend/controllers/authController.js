@@ -4,6 +4,10 @@ import { validationResult } from "express-validator";
 import jwt from "jsonwebtoken";
 
 const register = async (req, res) => {
+  const errors = validationResult(req);
+  if (!errors.isEmpty()) {
+    return res.status(400).json({ errors: errors.array() });
+  }
   try {
     const { name, email, password, address } = req.body;
     const role = "user";
@@ -30,6 +34,10 @@ const register = async (req, res) => {
 };
 
 const login = async (req, res) => {
+  const errors = validationResult(req);
+  if (!errors.isEmpty()) {
+    return res.status(400).json({ errors: errors.array() });
+  }
   try {
     const { email, password } = req.body;
 
@@ -69,6 +77,10 @@ const login = async (req, res) => {
 };
 
 const changePassword = async (req, res) => {
+  const errors = validationResult(req);
+  if (!errors.isEmpty()) {
+    return res.status(400).json({ errors: errors.array() });
+  }
   try {
     const { oldPassword, newPassword } = req.body;
     const userId = req.user.id;
