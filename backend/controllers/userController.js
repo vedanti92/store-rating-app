@@ -1,12 +1,33 @@
 import pool from "../config/db.js";
 
 const getStores = async (req, res) => {
+  const { name, address, sortBy, order } = req.query;
   const userId = req.user.id;
+
+  let query =
+    "SELECT stores.id, stores.name, stores.address, ROUND(AVG(ratings.rating), 1) AS average_rating, MAX(CASE WHEN ratings.user_id = ? THEN ratings.rating END) AS user_rating FROM stores LEFT JOIN ratings ON ratings.store_id = stores.id WHERE 1=1";
+
+  const params = [userId];
+
+  if (name) {
+    query += " AND name LIKE ?";
+    params.push(`%${name}%`);
+  }
+  if (address) {
+    query += " AND address LIKE ?";
+    params.push(`%${address}%`);
+  }
+
+  query += " GROUP BY stores.id";
+
+  const allowedFields = ["name", "address", "average_rating"];
+
+  if (sortBy && allowedFields.includes(sortBy)) {
+    query += ` ORDER BY ${sortBy} ${order === "desc" ? "DESC" : "ASC"}`;
+  }
+
   try {
-    const [stores] = await pool.query(
-      "SELECT stores.id, stores.name, stores.address, ROUND(AVG(ratings.rating), 1) AS average_rating, MAX(CASE WHEN ratings.user_id = ? THEN ratings.rating END) AS user_rating FROM stores LEFT JOIN ratings ON ratings.store_id = stores.id WHERE 1=1 GROUP BY stores.id",
-      [userId],
-    );
+    const [stores] = await pool.query(query, params);
 
     res.json(stores);
   } catch (error) {

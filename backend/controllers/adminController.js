@@ -57,9 +57,12 @@ const addUser = async (req, res) => {
 };
 
 const getUsers = async (req, res) => {
-  const { name, email, address, role } = req.query;
+  const { name, email, address, role, sortBy, order } = req.query;
+
   let query = "SELECT id, name, email, address, role FROM users WHERE 1=1";
+
   const params = [];
+
   if (name) {
     query += " AND name LIKE ?";
     params.push(`%${name}%`);
@@ -76,6 +79,13 @@ const getUsers = async (req, res) => {
     query += " AND role = ?";
     params.push(role);
   }
+
+  const allowedFields = ["name", "email", "address", "role"];
+
+  if (sortBy && allowedFields.includes(sortBy)) {
+    query += ` ORDER BY ${sortBy} ${order === "desc" ? "DESC" : "ASC"}`;
+  }
+
   try {
     const [users] = await pool.query(query, params);
 
@@ -88,6 +98,7 @@ const getUsers = async (req, res) => {
 
 const getUserById = async (req, res) => {
   const { id } = req.params;
+
   try {
     const [user] = await pool.query(
       "SELECT id, name, email, address, role FROM users WHERE id = ?",
@@ -119,6 +130,7 @@ const addStore = async (req, res) => {
   if (!name || !email || !address || !owner_id) {
     return res.status(400).json({ message: "All fields are required" });
   }
+
   try {
     const [existingStore] = await pool.query(
       "SELECT * FROM stores WHERE email = ?",
@@ -142,10 +154,13 @@ const addStore = async (req, res) => {
 };
 
 const getStores = async (req, res) => {
-  const { name, email, address } = req.query;
+  const { name, email, address, sortBy, order } = req.query;
+
   let query =
     "SELECT stores.id, stores.name, stores.email, stores.address, ROUND(AVG(ratings.rating), 1) AS average_rating FROM stores LEFT JOIN ratings ON ratings.store_id = stores.id WHERE 1=1";
+
   const params = [];
+
   if (name) {
     query += " AND name LIKE ?";
     params.push(`%${name}%`);
@@ -158,7 +173,15 @@ const getStores = async (req, res) => {
     query += " AND address LIKE ?";
     params.push(`%${address}%`);
   }
+
   query += " GROUP BY stores.id";
+
+  const allowedFields = ["name", "email", "address", "average_rating"];
+
+  if (sortBy && allowedFields.includes(sortBy)) {
+    query += ` ORDER BY ${sortBy} ${order === "desc" ? "DESC" : "ASC"}`;
+  }
+
   try {
     const [stores] = await pool.query(query, params);
 
