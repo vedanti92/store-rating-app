@@ -57,10 +57,27 @@ const addUser = async (req, res) => {
 };
 
 const getUsers = async (req, res) => {
+  const { name, email, address, role } = req.query;
+  let query = "SELECT id, name, email, address, role FROM users WHERE 1=1";
+  const params = [];
+  if (name) {
+    query += " AND name LIKE ?";
+    params.push(`%${name}%`);
+  }
+  if (email) {
+    query += " AND email LIKE ?";
+    params.push(`%${email}%`);
+  }
+  if (address) {
+    query += " AND address LIKE ?";
+    params.push(`%${address}%`);
+  }
+  if (role) {
+    query += " AND role = ?";
+    params.push(role);
+  }
   try {
-    const [users] = await pool.query(
-      "SELECT id, name, email, address, role FROM users",
-    );
+    const [users] = await pool.query(query, params);
 
     return res.status(200).json(users);
   } catch (error) {
@@ -117,8 +134,25 @@ const addStore = async (req, res) => {
 };
 
 const getStores = async (req, res) => {
+  const { name, email, address } = req.query;
+  let query =
+    "SELECT stores.id, stores.name, stores.email, stores.address, ROUND(AVG(ratings.rating), 1) AS average_rating FROM stores LEFT JOIN ratings ON ratings.store_id = stores.id WHERE 1=1";
+  const params = [];
+  if (name) {
+    query += " AND name LIKE ?";
+    params.push(`%${name}%`);
+  }
+  if (email) {
+    query += " AND email LIKE ?";
+    params.push(`%${email}%`);
+  }
+  if (address) {
+    query += " AND address LIKE ?";
+    params.push(`%${address}%`);
+  }
+  query += " GROUP BY stores.id";
   try {
-    const [stores] = await pool.query("SELECT * FROM stores");
+    const [stores] = await pool.query(query, params);
 
     return res.status(200).json(stores);
   } catch (error) {
