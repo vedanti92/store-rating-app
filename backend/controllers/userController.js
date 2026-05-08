@@ -73,7 +73,8 @@ const addRating = async (req, res) => {
 };
 
 const updateRating = async (req, res) => {
-  const { storeId, rating } = req.body;
+  const { storeId } = req.params;
+  const { rating } = req.body;
   const userId = req.user.id;
   try {
     if (!rating || rating < 1 || rating > 5) {
