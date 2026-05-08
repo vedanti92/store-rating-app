@@ -98,6 +98,14 @@ const getUserById = async (req, res) => {
       return res.status(404).json({ message: "User not found" });
     }
 
+    if (user[0].role === "store_owner") {
+      const [result] = await pool.query(
+        "SELECT ROUND(AVG(ratings.rating), 1) AS average_rating FROM ratings JOIN stores ON ratings.store_id = stores.id WHERE stores.owner_id = ?",
+        [id],
+      );
+      user[0].average_rating = result[0].average_rating;
+    }
+
     return res.status(200).json(user[0]);
   } catch (error) {
     console.error("Error fetching user:", error);
