@@ -1,4 +1,4 @@
-import { Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
 import "./App.css";
 import ProtectedRoute from "./components/ProtectedRoute";
 import AdminDashboard from "./pages/admin/AdminDashboard";
@@ -7,9 +7,9 @@ import ManageStores from "./pages/admin/ManageStores";
 import Register from "./pages/Register";
 import Login from "./pages/Login";
 import StoreList from "./pages/user/StoreList";
-import ChangePassword from "./pages/user/ChangePassword";
-import Dashboard from "./pages/storeowner/Dashboard";
-import UpdatePassword from "./pages/storeowner/UpdatePassword";
+import UserChangePassword from "./pages/user/UserChangePassword";
+import StoreOwnerDashboard from "./pages/storeowner/StoreOwnerDashboard";
+import StoreOwnerChangePassword from "./pages/storeowner/StoreOwnerChangePassword";
 
 function App() {
   return (
@@ -57,7 +57,7 @@ function App() {
         path="/user/change-password"
         element={
           <ProtectedRoute allowedRoles={["user"]}>
-            <ChangePassword />
+            <UserChangePassword />
           </ProtectedRoute>
         }
       />
@@ -67,7 +67,7 @@ function App() {
         path="/store-owner/dashboard"
         element={
           <ProtectedRoute allowedRoles={["store_owner"]}>
-            <Dashboard />
+            <StoreOwnerDashboard />
           </ProtectedRoute>
         }
       />
@@ -75,10 +75,13 @@ function App() {
         path="/store-owner/change-password"
         element={
           <ProtectedRoute allowedRoles={["store_owner"]}>
-            <UpdatePassword />
+            <StoreOwnerChangePassword />
           </ProtectedRoute>
         }
       />
+
+      {/* Fallback Route */}
+      <Route path="*" element={<Navigate to="/auth/login" replace />} />
     </Routes>
   );
 }
