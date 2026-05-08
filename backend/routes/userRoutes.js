@@ -11,11 +11,6 @@ const router = express.Router();
 
 router.get("/stores", authMiddleware, roleMiddleware("user"), getStores);
 router.post("/ratings", authMiddleware, roleMiddleware("user"), addRating);
-router.patch(
-  "/ratings/:storeId",
-  authMiddleware,
-  roleMiddleware("user"),
-  updateRating,
-);
+router.patch("/ratings", authMiddleware, roleMiddleware("user"), updateRating);
 
 export default router;
