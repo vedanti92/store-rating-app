@@ -1,5 +1,6 @@
 import pool from "../config/db.js";
 import bcryptjs from "bcryptjs";
+import { validationResult } from "express-validator";
 
 const dashboard = async (req, res) => {
   try {
@@ -27,6 +28,11 @@ const dashboard = async (req, res) => {
 };
 
 const addUser = async (req, res) => {
+  const errors = validationResult(req);
+  if (!errors.isEmpty()) {
+    return res.status(400).json({ errors: errors.array() });
+  }
+
   const { name, email, password, address, role } = req.body;
   if (!name || !email || !password || !address || !role) {
     return res.status(400).json({ message: "All fields are required" });
@@ -125,6 +131,11 @@ const getUserById = async (req, res) => {
 };
 
 const addStore = async (req, res) => {
+  const errors = validationResult(req);
+  if (!errors.isEmpty()) {
+    return res.status(400).json({ errors: errors.array() });
+  }
+
   const { name, email, address, owner_id } = req.body;
 
   if (!name || !email || !address || !owner_id) {
@@ -162,15 +173,15 @@ const getStores = async (req, res) => {
   const params = [];
 
   if (name) {
-    query += " AND name LIKE ?";
+    query += " AND stores.name LIKE ?";
     params.push(`%${name}%`);
   }
   if (email) {
-    query += " AND email LIKE ?";
+    query += " AND stores.email LIKE ?";
     params.push(`%${email}%`);
   }
   if (address) {
-    query += " AND address LIKE ?";
+    query += " AND stores.address LIKE ?";
     params.push(`%${address}%`);
   }
 

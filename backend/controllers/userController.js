@@ -10,11 +10,11 @@ const getStores = async (req, res) => {
   const params = [userId];
 
   if (name) {
-    query += " AND name LIKE ?";
+    query += " AND stores.name LIKE ?";
     params.push(`%${name}%`);
   }
   if (address) {
-    query += " AND address LIKE ?";
+    query += " AND stores.address LIKE ?";
     params.push(`%${address}%`);
   }
 
@@ -73,8 +73,7 @@ const addRating = async (req, res) => {
 };
 
 const updateRating = async (req, res) => {
-  const { storeId } = req.params;
-  const { rating } = req.body;
+  const { storeId, rating } = req.body;
   const userId = req.user.id;
   try {
     if (!rating || rating < 1 || rating > 5) {
