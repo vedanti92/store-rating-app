@@ -1,8 +1,12 @@
 import pool from "../config/db.js";
 
 const getStores = async (req, res) => {
+  const userId = req.user.id;
   try {
-    const [stores] = await pool.query("SELECT * FROM stores");
+    const [stores] = await pool.query(
+      "SELECT stores.id, stores.name, stores.address, ROUND(AVG(ratings.rating), 1) AS average_rating, MAX(CASE WHEN ratings.user_id = ? THEN ratings.rating END) AS user_rating FROM stores LEFT JOIN ratings ON ratings.store_id = stores.id WHERE 1=1 GROUP BY stores.id",
+      [userId],
+    );
 
     res.json(stores);
   } catch (error) {
