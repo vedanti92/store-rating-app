@@ -42,6 +42,6 @@ export const AuthProvider = ({ children }) => {
   );
 };
 
-export default useAuth = () => {
+export const useAuth = () => {
   return useContext(AuthContext);
 };
