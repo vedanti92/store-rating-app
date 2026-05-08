@@ -1,13 +1,15 @@
 import { Route, Routes } from "react-router-dom";
 import "./App.css";
 import ProtectedRoute from "./components/ProtectedRoute";
-import Dashboard from "./pages/admin/Dashboard";
+import AdminDashboard from "./pages/admin/AdminDashboard";
 import ManageUsers from "./pages/admin/ManageUsers";
 import ManageStores from "./pages/admin/ManageStores";
 import Register from "./pages/Register";
 import Login from "./pages/Login";
 import StoreList from "./pages/user/StoreList";
-import UpdatePassword from "./pages/user/UpdatePassword";
+import ChangePassword from "./pages/user/ChangePassword";
+import Dashboard from "./pages/storeowner/Dashboard";
+import UpdatePassword from "./pages/storeowner/UpdatePassword";
 
 function App() {
   return (
@@ -21,7 +23,7 @@ function App() {
         path="/admin/dashboard"
         element={
           <ProtectedRoute allowedRoles={["admin"]}>
-            <Dashboard />
+            <AdminDashboard />
           </ProtectedRoute>
         }
       />
@@ -55,7 +57,7 @@ function App() {
         path="/user/change-password"
         element={
           <ProtectedRoute allowedRoles={["user"]}>
-            <UpdatePassword />
+            <ChangePassword />
           </ProtectedRoute>
         }
       />
@@ -73,7 +75,7 @@ function App() {
         path="/store-owner/change-password"
         element={
           <ProtectedRoute allowedRoles={["store_owner"]}>
-            <ManageUsers />
+            <UpdatePassword />
           </ProtectedRoute>
         }
       />
