@@ -84,7 +84,7 @@ const ManageStores = () => {
               <option value="name">Name</option>
               <option value="email">Email</option>
               <option value="address">Address</option>
-              <option value="average_rating">Rating</option>
+              <option value="averageRating">Rating</option>
             </select>
 
             <div className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-slate-500">
