@@ -51,7 +51,13 @@ const AddStore = ({ onClose, refresh }) => {
     }
 
     try {
-      await API.post("/admin/stores", form);
+      const payload = {
+        name: form.name,
+        email: form.email,
+        address: form.address,
+        owner_id: parseInt(form.ownerId, 10),
+      };
+      await API.post("/admin/stores", payload);
       toast.success("Store added successfully.");
       refresh();
       onClose();
@@ -62,74 +68,104 @@ const AddStore = ({ onClose, refresh }) => {
   };
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center">
-      <div className="bg-white p-6 rounded w-96">
-        <h2 className="text-xl font-bold mb-3">Add Store</h2>
+    <div className="fixed inset-0 bg-slate-950/50 flex items-center justify-center p-4 z-50">
+      <div className="w-full max-w-md rounded-xl bg-white p-8 shadow-xl">
+        <h2 className="text-2xl font-bold text-slate-900 mb-8">
+          Add New Store
+        </h2>
 
-        <div className="mb-2">
-          <input
-            name="name"
-            placeholder="Store Name"
-            value={form.name}
-            className={`border p-2 w-full rounded ${errors.name ? "border-red-500" : "border-gray-300"}`}
-            onChange={handleChange}
-          />
-          {errors.name && (
-            <p className="text-red-600 text-sm mt-1">{errors.name}</p>
-          )}
+        <div className="space-y-5">
+          <div>
+            <label className="mb-2 block text-sm font-medium text-slate-700">
+              Store Name
+            </label>
+            <input
+              name="name"
+              placeholder="My Store"
+              value={form.name}
+              className={`w-full rounded-xl border px-4 py-3 text-sm text-slate-900 shadow-sm transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100 ${errors.name ? "border-red-500" : "border-slate-300"}`}
+              onChange={handleChange}
+            />
+            {errors.name && (
+              <p className="mt-2 text-sm text-red-600">{errors.name}</p>
+            )}
+          </div>
+
+          <div>
+            <label className="mb-2 block text-sm font-medium text-slate-700">
+              Email
+            </label>
+            <input
+              name="email"
+              placeholder="store@example.com"
+              value={form.email}
+              className={`w-full rounded-xl border px-4 py-3 text-sm text-slate-900 shadow-sm transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100 ${errors.email ? "border-red-500" : "border-slate-300"}`}
+              onChange={handleChange}
+            />
+            {errors.email && (
+              <p className="mt-2 text-sm text-red-600">{errors.email}</p>
+            )}
+          </div>
+
+          <div>
+            <label className="mb-2 block text-sm font-medium text-slate-700">
+              Address
+            </label>
+            <input
+              name="address"
+              placeholder="123 Main St"
+              value={form.address}
+              className={`w-full rounded-xl border px-4 py-3 text-sm text-slate-900 shadow-sm transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100 ${errors.address ? "border-red-500" : "border-slate-300"}`}
+              onChange={handleChange}
+            />
+            {errors.address && (
+              <p className="mt-2 text-sm text-red-600">{errors.address}</p>
+            )}
+          </div>
+
+          <div>
+            <label className="mb-2 block text-sm font-medium text-slate-700">
+              Store Owner
+            </label>
+
+            <div className="relative">
+              <select
+                name="ownerId"
+                value={form.ownerId}
+                className={`w-full appearance-none rounded-xl border bg-white px-4 py-3 pr-10 text-sm text-slate-700 shadow-sm transition-all duration-200 hover:border-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100 ${
+                  errors.ownerId ? "border-red-500" : "border-slate-300"
+                }`}
+                onChange={handleChange}
+              >
+                <option value="">Select Store Owner</option>
+
+                {owners.map((owner) => (
+                  <option key={owner.id} value={owner.id}>
+                    {owner.name} - {owner.email}
+                  </option>
+                ))}
+              </select>
+
+              <div className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-slate-500">
+                ▼
+              </div>
+            </div>
+            {errors.ownerId && (
+              <p className="mt-2 text-sm text-red-600">{errors.ownerId}</p>
+            )}
+          </div>
         </div>
-        <div className="mb-2">
-          <input
-            name="email"
-            placeholder="Email"
-            value={form.email}
-            className={`border p-2 w-full rounded ${errors.email ? "border-red-500" : "border-gray-300"}`}
-            onChange={handleChange}
-          />
-          {errors.email && (
-            <p className="text-red-600 text-sm mt-1">{errors.email}</p>
-          )}
-        </div>
-        <div className="mb-2">
-          <input
-            name="address"
-            placeholder="Address"
-            value={form.address}
-            className={`border p-2 w-full rounded ${errors.address ? "border-red-500" : "border-gray-300"}`}
-            onChange={handleChange}
-          />
-          {errors.address && (
-            <p className="text-red-600 text-sm mt-1">{errors.address}</p>
-          )}
-        </div>
-        <div className="mb-2">
-          <select
-            name="ownerId"
-            value={form.ownerId}
-            className={`border p-2 w-full rounded ${errors.ownerId ? "border-red-500" : "border-gray-300"}`}
-            onChange={handleChange}
+
+        <div className="mt-8 flex gap-3">
+          <button
+            onClick={onClose}
+            className="flex-1 rounded-xl border border-slate-300 px-4 py-3 text-sm font-medium text-slate-900 transition hover:bg-slate-50"
           >
-            <option value="">Select Store Owner</option>
-
-            {owners.map((owner) => (
-              <option key={owner.id} value={owner.id}>
-                {owner.name} ({owner.email})
-              </option>
-            ))}
-          </select>
-          {errors.ownerId && (
-            <p className="text-red-600 text-sm mt-1">{errors.ownerId}</p>
-          )}
-        </div>
-
-        <div className="flex justify-end gap-2">
-          <button onClick={onClose} className="px-3 py-1">
             Cancel
           </button>
-
           <button
             onClick={handleSubmit}
-            className="bg-blue-600 text-white px-3 py-1 rounded"
+            className="flex-1 rounded-xl bg-sky-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-sky-700"
           >
             Save
           </button>

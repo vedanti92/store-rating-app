@@ -31,33 +31,49 @@ const StoreOwnerChangePassword = () => {
   };
 
   return (
-    <div className="flex justify-center items-center min-h-screen">
-      <form
-        onSubmit={handleSubmit}
-        className="p-6 shadow rounded w-96 bg-white"
-      >
-        <h2 className="text-xl font-bold mb-4">Change Password</h2>
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 flex items-center justify-center px-4 py-8">
+      <div className="w-full max-w-md overflow-hidden rounded-xl border border-slate-200 bg-white/95 p-8 shadow-lg">
+        <div className="mb-8 text-center">
+          <h2 className="text-3xl font-semibold tracking-tight text-slate-900">
+            Change Password
+          </h2>
+        </div>
 
-        <input
-          type="password"
-          name="oldPassword"
-          placeholder="Old Password"
-          onChange={handleChange}
-          className="border p-2 w-full mb-3"
-        />
+        <form onSubmit={handleSubmit} className="space-y-5">
+          <div>
+            <label className="mb-2 block text-sm font-medium text-slate-700">
+              Current Password
+            </label>
+            <input
+              type="password"
+              name="oldPassword"
+              placeholder="Enter your current password"
+              onChange={handleChange}
+              className="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slate-900 shadow-sm transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
+            />
+          </div>
 
-        <input
-          type="password"
-          name="newPassword"
-          placeholder="New Password"
-          onChange={handleChange}
-          className="border p-2 w-full mb-3"
-        />
+          <div>
+            <label className="mb-2 block text-sm font-medium text-slate-700">
+              New Password
+            </label>
+            <input
+              type="password"
+              name="newPassword"
+              placeholder="Enter your new password"
+              onChange={handleChange}
+              className="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slate-900 shadow-sm transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
+            />
+          </div>
 
-        <button className="bg-blue-600 text-white w-full p-2 rounded">
-          Update Password
-        </button>
-      </form>
+          <button
+            type="submit"
+            className="w-full rounded-xl bg-sky-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-sky-500/20 transition hover:bg-sky-700"
+          >
+            Update Password
+          </button>
+        </form>
+      </div>
     </div>
   );
 };

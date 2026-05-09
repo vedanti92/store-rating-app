@@ -32,52 +32,79 @@ const StoreOwnerDashboard = () => {
   }
 
   return (
-    <div className="p-6">
-      <h1 className="text-2xl font-bold mb-6">Store Owner Dashboard</h1>
-
-      <div className="bg-white shadow rounded p-6">
-        <h2 className="text-xl font-semibold mb-2">{data.storeName}</h2>
-
-        <div className="flex text-gray-600">
-          <FaStar size={20} className="text-yellow-400 mr-1" />
-          Average Rating:
-          <span className="font-semibold ml-1">
-            {data.averageRating ? Number(data.averageRating).toFixed(1) : "0.0"}
-          </span>
-          /5
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 p-8">
+      <div className="max-w-2xl mx-auto">
+        <div className="mb-10">
+          <h1 className="text-4xl font-bold text-slate-900 mb-2">Your Store</h1>
+          <p className="text-slate-600">Track ratings and customer feedback</p>
         </div>
 
-        <div
-          className="font-semibold cursor-pointer text-blue-600 mb-2"
-          onClick={() => setShowRaters(!showRaters)}
-        >
-          Users who rated {showRaters ? "▲" : "▼"}
-        </div>
+        <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-md">
+          <div className="px-8 py-10">
+            <h2 className="text-3xl font-semibold text-slate-900 mb-6">
+              {data.storeName || "Loading..."}
+            </h2>
 
-        {/* Collapsible List */}
-        {showRaters && (
-          <div className="max-h-40 overflow-y-auto border rounded p-2 space-y-2">
-            {data.raters.length === 0 ? (
-              <p className="text-gray-500 text-sm">No ratings yet</p>
-            ) : (
-              data.raters.map((user) => (
-                <div
-                  key={user.id}
-                  className="flex justify-between items-center bg-gray-50 p-2 rounded"
-                >
-                  <div>
-                    <p className="font-medium text-sm">{user.name}</p>
-                    <p className="text-xs text-gray-500">{user.email}</p>
-                  </div>
-
-                  <div className="font-semibold text-sm">
-                    ⭐ {user.rating}/5
-                  </div>
+            <div className="mb-8">
+              <div className="flex items-center gap-3 mb-4">
+                <FaStar size={24} className="text-amber-400" />
+                <div>
+                  <p className="text-sm text-slate-600">Average Rating</p>
+                  <p className="text-3xl font-bold text-slate-900">
+                    {data.averageRating
+                      ? Number(data.averageRating).toFixed(1)
+                      : "0.0"}{" "}
+                    <span className="text-lg text-slate-600">/5</span>
+                  </p>
                 </div>
-              ))
-            )}
+              </div>
+            </div>
+
+            <div className="border-t border-slate-200 pt-6">
+              <button
+                onClick={() => setShowRaters(!showRaters)}
+                className="flex items-center justify-between w-full px-0 py-3 text-left hover:opacity-70 transition"
+              >
+                <span className="font-semibold text-slate-900">
+                  Recent Ratings
+                </span>
+                <span className="text-slate-500 text-lg">
+                  {showRaters ? "▲" : "▼"}
+                </span>
+              </button>
+
+              {showRaters && (
+                <div className="mt-6 space-y-3 max-h-64 overflow-y-auto">
+                  {data.raters.length === 0 ? (
+                    <p className="text-center text-slate-500 py-6">
+                      No ratings yet
+                    </p>
+                  ) : (
+                    data.raters.map((user) => (
+                      <div
+                        key={user.id}
+                        className="flex items-center justify-between rounded-xl bg-slate-50 p-4 border border-slate-200 hover:border-slate-300 transition"
+                      >
+                        <div>
+                          <p className="font-medium text-slate-900">
+                            {user.name}
+                          </p>
+                          <p className="text-xs text-slate-500">{user.email}</p>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <span className="font-semibold text-slate-900">
+                            {user.rating}/5
+                          </span>
+                          <FaStar size={16} className="text-amber-400" />
+                        </div>
+                      </div>
+                    ))
+                  )}
+                </div>
+              )}
+            </div>
           </div>
-        )}
+        </div>
       </div>
     </div>
   );

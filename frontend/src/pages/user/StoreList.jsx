@@ -85,96 +85,105 @@ const StoreList = () => {
   }
 
   return (
-    <div className="p-6">
-      <h2 className="text-2xl font-bold mb-4">Stores</h2>
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 p-8">
+      <div className="max-w-4xl mx-auto">
+        <div className="mb-8">
+          <h2 className="text-4xl font-bold text-slate-900 mb-2">
+            Browse Stores
+          </h2>
+          <p className="text-slate-600">
+            Rate stores and share your experience
+          </p>
+        </div>
 
-      {/* Search */}
-      <input
-        type="text"
-        placeholder="Search stores..."
-        value={search}
-        onChange={(e) => setSearch(e.target.value)}
-        className="w-full p-2 border rounded mb-4"
-      />
+        <div className="mb-8">
+          <input
+            type="text"
+            placeholder="Search stores by name..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="w-full rounded-xl border border-slate-300 px-5 py-4 text-sm text-slate-900 shadow-sm transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
+          />
+        </div>
 
-      {/* Store List */}
-      <div className="grid gap-4">
-        {paginatedStores.map((store) => (
-          <div
-            key={store.id}
-            className="bg-white shadow p-4 rounded flex justify-between items-center"
-          >
-            {/* Store Info */}
-            <div>
-              <h3 className="text-lg font-semibold">{store.name}</h3>
-              <p className="text-gray-500">{store.address}</p>
+        <div className="space-y-4">
+          {paginatedStores.map((store) => (
+            <div
+              key={store.id}
+              className="group relative overflow-hidden rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition hover:shadow-lg hover:border-slate-300"
+            >
+              <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+                <div className="flex-1">
+                  <h3 className="text-xl font-semibold text-slate-900 mb-2">
+                    {store.name}
+                  </h3>
+                  <p className="text-sm text-slate-600 mb-3">{store.address}</p>
 
-              <div className="text-sm text-gray-700 mt-1">
-                <div className="flex">
-                  <FaStar size={20} className="text-yellow-400 mr-1" />
-                  Average Rating:
-                  <span className="font-semibold ml-1">
-                    {store.averageRating
-                      ? store.averageRating
-                      : "No ratings yet"}
-                  </span>
-                  /5
+                  <div className="flex items-center gap-2 text-sm">
+                    <FaStar size={16} className="text-amber-400" />
+                    <span className="text-slate-700">
+                      {store.averageRating
+                        ? `${store.averageRating} / 5`
+                        : "No ratings yet"}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="flex flex-col items-start md:items-end gap-3">
+                  <div className="flex gap-2">
+                    {[1, 2, 3, 4, 5].map((star) => (
+                      <FaStar
+                        key={star}
+                        size={20}
+                        className={`cursor-pointer transition ${
+                          (ratings[store.id] || store.userRating || 0) >= star
+                            ? "text-amber-400"
+                            : "text-slate-300"
+                        }`}
+                        onClick={() => handleRatingChange(store.id, star)}
+                      />
+                    ))}
+                  </div>
+
+                  <div className="text-xs text-slate-500">
+                    {store.userRating
+                      ? `Saved: ${store.userRating}/5`
+                      : "Not rated yet"}
+                  </div>
+
+                  <button
+                    onClick={() => submitRating(store.id)}
+                    className="rounded-xl bg-sky-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-sky-700"
+                  >
+                    {store.userRating ? "Update" : "Save"}
+                  </button>
                 </div>
               </div>
             </div>
+          ))}
+        </div>
 
-            {/* Rating Section */}
-            <div className="flex flex-col items-end">
-              {/* Stars */}
-              <div className="flex gap-1">
-                {[1, 2, 3, 4, 5].map((star) => (
-                  <FaStar
-                    key={star}
-                    size={18}
-                    className={`cursor-pointer transition ${
-                      (ratings[store.id] || store.userRating || 0) >= star
-                        ? "text-yellow-400"
-                        : "text-gray-300"
-                    }`}
-                    onClick={() => handleRatingChange(store.id, star)}
-                  />
-                ))}
-              </div>
+        <div className="flex gap-3 justify-center mt-10">
+          <button
+            disabled={page === 1}
+            onClick={() => setPage(page - 1)}
+            className="rounded-xl px-4 py-2 text-sm font-medium border border-slate-300 text-slate-700 transition hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed"
+          >
+            Previous
+          </button>
 
-              <div className="text-sm text-gray-600 mt-1">
-                {store.userRating
-                  ? `Saved: ${store.userRating}/5`
-                  : "Not rated yet"}
-              </div>
+          <span className="flex items-center text-sm text-slate-600">
+            Page {page} of {totalPages || 1}
+          </span>
 
-              <button
-                onClick={() => submitRating(store.id)}
-                className="mt-2 px-3 py-1 rounded bg-blue-600 text-white hover:bg-blue-700"
-              >
-                {store.userRating ? "Update Rating" : "Save Rating"}
-              </button>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {/* Pagination */}
-      <div className="flex gap-2 mt-6">
-        <button
-          disabled={page === 1}
-          onClick={() => setPage(page - 1)}
-          className="px-3 py-1 bg-gray-200 rounded disabled:opacity-50"
-        >
-          Prev
-        </button>
-
-        <button
-          disabled={page === totalPages || totalPages === 0}
-          onClick={() => setPage(page + 1)}
-          className="px-3 py-1 bg-gray-200 rounded disabled:opacity-50"
-        >
-          Next
-        </button>
+          <button
+            disabled={page === totalPages || totalPages === 0}
+            onClick={() => setPage(page + 1)}
+            className="rounded-xl px-4 py-2 text-sm font-medium border border-slate-300 text-slate-700 transition hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed"
+          >
+            Next
+          </button>
+        </div>
       </div>
     </div>
   );

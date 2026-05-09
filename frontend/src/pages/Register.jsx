@@ -79,92 +79,112 @@ const Register = () => {
         }}
       />
       <div
-        className="fixed inset-0 bg-black/40 pointer-events-none"
+        className="fixed inset-0 bg-slate-950/60 pointer-events-none"
         style={{ zIndex: -1 }}
       />
-      <div className="relative min-h-screen flex items-center justify-center overflow-hidden">
-        <div className="relative w-full max-w-md bg-white p-8 rounded-xl shadow-md z-10">
-          <h2 className="text-2xl font-bold text-center mb-6">Register</h2>
+      <div className="relative min-h-screen flex items-center justify-center px-4 py-8">
+        <div className="relative w-full max-w-md overflow-hidden rounded-[15px] border border-white/20 bg-white/90 p-8 shadow-2xl shadow-slate-950/20 backdrop-blur-md z-10">
+          <div className="mb-8 text-center">
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-900">
+              Register
+            </h2>
+          </div>
 
           {success && (
-            <div className="bg-green-100 text-green-600 p-2 rounded mb-4 text-sm">
+            <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-700 mb-5">
               {success}
             </div>
           )}
 
           {error && (
-            <div className="bg-red-100 text-red-600 p-2 rounded mb-4 text-sm">
+            <div className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-600 mb-5">
               {error}
             </div>
           )}
 
-          <form onSubmit={handleSubmit}>
-            <div className="mb-3">
+          <form onSubmit={handleSubmit} className="space-y-5">
+            <div>
+              <label className="mb-2 block text-sm font-medium text-slate-700">
+                Full name
+              </label>
               <input
                 type="text"
                 name="name"
-                placeholder="Enter your name"
+                placeholder="Jane Doe"
                 value={formData.name}
                 onChange={handleInputChange}
-                className={`w-full border p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-400 ${errors.name ? "border-red-500" : "border-gray-300"}`}
+                className={`w-full rounded-xl border px-4 py-3 text-sm text-slate-900 shadow-sm transition duration-150 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100 ${errors.name ? "border-red-500" : "border-slate-300"}`}
               />
               {errors.name && (
-                <p className="text-red-600 text-sm mt-1">{errors.name}</p>
+                <p className="mt-2 text-sm text-red-600">{errors.name}</p>
               )}
             </div>
 
-            <div className="mb-3">
+            <div>
+              <label className="mb-2 block text-sm font-medium text-slate-700">
+                Email
+              </label>
               <input
                 type="email"
                 name="email"
-                placeholder="Enter your email"
+                placeholder="name@example.com"
                 value={formData.email}
                 onChange={handleInputChange}
-                className={`w-full border p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-400 ${errors.email ? "border-red-500" : "border-gray-300"}`}
+                className={`w-full rounded-xl border px-4 py-3 text-sm text-slate-900 shadow-sm transition duration-150 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100 ${errors.email ? "border-red-500" : "border-slate-300"}`}
               />
               {errors.email && (
-                <p className="text-red-600 text-sm mt-1">{errors.email}</p>
+                <p className="mt-2 text-sm text-red-600">{errors.email}</p>
               )}
             </div>
 
-            <div className="mb-3">
+            <div>
+              <label className="mb-2 block text-sm font-medium text-slate-700">
+                Address
+              </label>
               <input
                 type="text"
                 name="address"
-                placeholder="Enter your address"
+                placeholder="123 Main St"
                 value={formData.address}
                 onChange={handleInputChange}
-                className={`w-full border p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-400 ${errors.address ? "border-red-500" : "border-gray-300"}`}
+                className={`w-full rounded-xl border px-4 py-3 text-sm text-slate-900 shadow-sm transition duration-150 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100 ${errors.address ? "border-red-500" : "border-slate-300"}`}
               />
               {errors.address && (
-                <p className="text-red-600 text-sm mt-1">{errors.address}</p>
+                <p className="mt-2 text-sm text-red-600">{errors.address}</p>
               )}
             </div>
 
-            <div className="mb-3">
+            <div>
+              <label className="mb-2 block text-sm font-medium text-slate-700">
+                Password
+              </label>
               <input
                 type="password"
                 name="password"
-                placeholder="Enter your password"
+                placeholder="********"
                 value={formData.password}
                 onChange={handleInputChange}
-                className={`w-full border p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-400 ${errors.password ? "border-red-500" : "border-gray-300"}`}
+                className={`w-full rounded-xl border px-4 py-3 text-sm text-slate-900 shadow-sm transition duration-150 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100 ${errors.password ? "border-red-500" : "border-slate-300"}`}
               />
               {errors.password && (
-                <p className="text-red-600 text-sm mt-1">{errors.password}</p>
+                <p className="mt-2 text-sm text-red-600">{errors.password}</p>
               )}
             </div>
 
             <button
               type="submit"
-              className="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition"
+              className="w-full rounded-xl bg-sky-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-sky-500/20 transition hover:bg-sky-700"
             >
               Register
             </button>
           </form>
-          <p className="text-sm text-center mt-4">
+
+          <p className="mt-6 text-center text-sm text-slate-500">
             Already have an account?{" "}
-            <Link to="/auth/login" className="text-blue-600 hover:underline">
+            <Link
+              to="/auth/login"
+              className="font-medium text-sky-600 transition hover:text-sky-700"
+            >
               Login
             </Link>
           </p>

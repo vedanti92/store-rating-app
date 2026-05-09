@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import API from "../../api/axios";
 import AddStore from "./AddStore";
+import { FaStar } from "react-icons/fa";
 
 const ManageStores = () => {
   const [stores, setStores] = useState([]);
@@ -37,97 +38,138 @@ const ManageStores = () => {
   });
 
   return (
-    <div className="p-6">
-      <div className="flex justify-between">
-        <h1 className="text-2xl font-bold mb-4">Manage Stores</h1>
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 p-8">
+      <div className="max-w-7xl mx-auto">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-10">
+          <div>
+            <h1 className="text-4xl font-bold text-slate-900 mb-2">
+              Manage Stores
+            </h1>
+            <p className="text-slate-600">Add and manage store listings</p>
+          </div>
+          <button
+            onClick={() => setShowAddStore(true)}
+            className="mt-4 sm:mt-0 rounded-xl bg-sky-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-sky-500/20 transition hover:bg-sky-700"
+          >
+            + Add Store
+          </button>
+        </div>
 
-        {/* Add Store Button */}
-        <button
-          onClick={() => setShowAddStore(true)}
-          className="bg-green-600 text-white px-3 py-1 rounded mb-3"
-        >
-          + Add Store
-        </button>
-      </div>
+        {showAddStore && (
+          <AddStore
+            onClose={() => setShowAddStore(false)}
+            refresh={fetchStores}
+          />
+        )}
 
-      {/* Add Store Modal */}
-      {showAddStore && (
-        <AddStore
-          onClose={() => setShowAddStore(false)}
-          refresh={fetchStores}
-        />
-      )}
+        {/* Search */}
+        <div className="mb-8">
+          <input
+            type="text"
+            placeholder="Search by name, email, or address..."
+            className="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slate-900 shadow-sm transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
+            onChange={(e) => setSearch(e.target.value)}
+          />
+        </div>
 
-      {/* Search */}
-      <div className="mb-4">
-        <input
-          type="text"
-          placeholder="Search stores..."
-          className="border p-2 rounded w-1/2"
-          onChange={(e) => setSearch(e.target.value)}
-        />
-      </div>
-
-      {/* Table */}
-      <div className="bg-white shadow rounded p-4">
-        <table className="w-full border">
-          <thead>
-            <tr className="bg-gray-100">
-              <th className="border p-2">Name</th>
-              <th className="border p-2">Email</th>
-              <th className="border p-2">Address</th>
-              <th className="border p-2">Rating</th>
-            </tr>
-          </thead>
-
-          <tbody>
-            {filteredStores.map((store) => (
-              <tr
-                key={store.id}
-                className="text-center cursor-pointer hover:bg-gray-50"
-                onClick={() => setSelectedStore(store)}
-              >
-                <td className="border p-2">{store.name}</td>
-                <td className="border p-2">{store.email}</td>
-                <td className="border p-2">{store.address}</td>
-
-                <td className="border p-2 font-semibold">
-                  ⭐{" "}
-                  {store.averageRating
-                    ? Number(store.averageRating).toFixed(1)
-                    : "0.0"}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-
-      {/* Store Detail Modal */}
-      {selectedStore && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center">
-          <div className="bg-white p-6 rounded w-96">
-            <h2 className="text-xl font-bold mb-2">{selectedStore.name}</h2>
-
-            <p>{selectedStore.email}</p>
-            <p>{selectedStore.address}</p>
-
-            <p className="mt-2 font-semibold">
-              ⭐ Rating:{" "}
-              {selectedStore.average_rating
-                ? Number(selectedStore.average_rating).toFixed(1)
-                : "0.0"}
-            </p>
-
-            <button
-              className="mt-4 bg-red-500 text-white px-3 py-1 rounded"
-              onClick={closeModal}
-            >
-              Close
-            </button>
+        {/* Table */}
+        <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-md">
+          <div className="overflow-x-auto">
+            <table className="w-full">
+              <thead>
+                <tr className="border-b border-slate-200 bg-slate-50">
+                  <th className="px-6 py-4 text-left text-sm font-semibold text-slate-900">
+                    Name
+                  </th>
+                  <th className="px-6 py-4 text-left text-sm font-semibold text-slate-900">
+                    Email
+                  </th>
+                  <th className="px-6 py-4 text-left text-sm font-semibold text-slate-900">
+                    Address
+                  </th>
+                  <th className="px-6 py-4 text-left text-sm font-semibold text-slate-900">
+                    Rating
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200">
+                {filteredStores.map((store) => (
+                  <tr
+                    key={store.id}
+                    onClick={() => setSelectedStore(store)}
+                    className="cursor-pointer transition hover:bg-slate-50"
+                  >
+                    <td className="px-6 py-4 text-sm text-slate-900 font-medium">
+                      {store.name}
+                    </td>
+                    <td className="px-6 py-4 text-sm text-slate-600">
+                      {store.email}
+                    </td>
+                    <td className="px-6 py-4 text-sm text-slate-600">
+                      {store.address}
+                    </td>
+                    <td className="px-6 py-4 text-sm text-slate-900 font-semibold">
+                      <div className="flex items-center gap-2 text-sm">
+                        <span>
+                          {store.averageRating
+                            ? Number(store.averageRating).toFixed(1)
+                            : "0.0"}
+                        </span>
+                        <FaStar size={16} className="text-amber-400" />
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
-      )}
+
+        {/* Store Detail Modal */}
+        {selectedStore && (
+          <div className="fixed inset-0 bg-slate-950/50 flex items-center justify-center p-4 z-50">
+            <div className="w-full max-w-md rounded-xl bg-white p-8 shadow-xl">
+              <h2 className="text-2xl font-bold text-slate-900 mb-6">
+                {selectedStore.name}
+              </h2>
+
+              <div className="space-y-4 mb-8">
+                <div>
+                  <p className="text-xs font-medium text-slate-500 mb-1">
+                    Email
+                  </p>
+                  <p className="text-slate-900">{selectedStore.email}</p>
+                </div>
+                <div>
+                  <p className="text-xs font-medium text-slate-500 mb-1">
+                    Address
+                  </p>
+                  <p className="text-slate-900">{selectedStore.address}</p>
+                </div>
+                <div>
+                  <p className="text-xs font-medium text-slate-500 mb-1">
+                    Average Rating
+                  </p>
+                  <p className="text-slate-900 font-semibold text-lg">
+                    ⭐{" "}
+                    {selectedStore.average_rating
+                      ? Number(selectedStore.average_rating).toFixed(1)
+                      : "0.0"}{" "}
+                    / 5
+                  </p>
+                </div>
+              </div>
+
+              <button
+                className="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm font-medium text-slate-900 transition hover:bg-slate-50"
+                onClick={() => setSelectedStore(null)}
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
     </div>
   );
 };
