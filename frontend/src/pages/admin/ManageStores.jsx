@@ -152,8 +152,8 @@ const ManageStores = () => {
                   </p>
                   <p className="text-slate-900 font-semibold text-lg">
                     ⭐{" "}
-                    {selectedStore.average_rating
-                      ? Number(selectedStore.average_rating).toFixed(1)
+                    {selectedStore.averageRating
+                      ? Number(selectedStore.averageRating).toFixed(1)
                       : "0.0"}{" "}
                     / 5
                   </p>

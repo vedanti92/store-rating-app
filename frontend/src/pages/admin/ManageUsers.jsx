@@ -186,7 +186,7 @@ const ManageUsers = () => {
                     </p>
                     <div className="flex items-center gap-2 text-sm">
                       <span className="text-slate-900 font-semibold">
-                        {selectedUser.rating || "0.0"}
+                        {selectedUser.averageRating || "0.0"}
                       </span>
                       <FaStar size={16} className="text-amber-400" />
                     </div>

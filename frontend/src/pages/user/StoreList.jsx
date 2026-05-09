@@ -66,8 +66,10 @@ const StoreList = () => {
     }
   };
 
-  const filteredStores = stores.filter((store) =>
-    store.name.toLowerCase().includes(search.toLowerCase()),
+  const filteredStores = stores.filter(
+    (store) =>
+      store.name.toLowerCase().includes(search.toLowerCase()) ||
+      store.address.toLowerCase().includes(search.toLowerCase()),
   );
 
   const totalPages = Math.ceil(filteredStores.length / limit);
@@ -99,7 +101,7 @@ const StoreList = () => {
         <div className="mb-8">
           <input
             type="text"
-            placeholder="Search stores by name..."
+            placeholder="Search stores by name or address..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="w-full rounded-xl border border-slate-300 px-5 py-4 text-sm text-slate-900 shadow-sm transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
