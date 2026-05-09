@@ -3,6 +3,11 @@ import pool from "../config/db.js";
 const dashboard = async (req, res) => {
   const ownerId = req.user.id;
   try {
+    const [store] = await pool.query(
+      "SELECT id, name FROM stores WHERE owner_id = ?",
+      [ownerId],
+    );
+
     const [avgResult] = await pool.query(
       "SELECT AVG(rating) AS averageRating FROM ratings JOIN stores ON ratings.store_id = stores.id WHERE stores.owner_id = ?",
       [ownerId],
@@ -14,6 +19,7 @@ const dashboard = async (req, res) => {
     );
 
     return res.status(200).json({
+      storeName: store[0]?.name,
       averageRating: avgResult[0].averageRating || 0,
       raters: raters,
     });
