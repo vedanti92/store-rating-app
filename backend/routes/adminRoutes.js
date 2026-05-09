@@ -35,7 +35,7 @@ router.get("/users/:id", authMiddleware, roleMiddleware("admin"), getUserById);
 router.post(
   "/stores",
   [
-    body("name").notEmpty().isLength({ min: 3, max: 60 }),
+    body("name").notEmpty().isLength({ min: 20, max: 60 }),
     body("email").isEmail().normalizeEmail(),
     body("address").notEmpty().isLength({ max: 400 }),
     body("owner_id").notEmpty().isInt(),

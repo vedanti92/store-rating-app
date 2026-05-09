@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import toast from "react-hot-toast";
 import { useAuth } from "../context/AuthContext";
 import API from "../api/axios";
 
@@ -13,6 +14,7 @@ const Login = () => {
   });
 
   const [error, setError] = useState("");
+  const [errors, setErrors] = useState({});
 
   const handleInputChange = (e) => {
     setFormData({
@@ -23,6 +25,23 @@ const Login = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setError("");
+    setErrors({});
+
+    const { email, password } = formData;
+    const validation = {};
+
+    if (!email) validation.email = "Email is required.";
+    else if (!/^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(email))
+      validation.email = "Please enter a valid email address.";
+
+    if (!password) validation.password = "Password is required.";
+
+    if (Object.keys(validation).length) {
+      setErrors(validation);
+      toast.error("Please fix the form errors and try again.");
+      return;
+    }
 
     try {
       const res = await API.post("/auth/login", formData);
@@ -38,7 +57,9 @@ const Login = () => {
         navigate("/stores");
       }
     } catch (error) {
-      setError(error.response?.data?.message || "Login failed");
+      const message = error.response?.data?.message || "Login failed";
+      setError(message);
+      toast.error(message);
     }
   };
 
@@ -54,22 +75,33 @@ const Login = () => {
         )}
 
         <form onSubmit={handleSubmit}>
-          <input
-            type="email"
-            name="email"
-            placeholder="Enter your email"
-            value={formData.email}
-            onChange={handleInputChange}
-            className="w-full border border-gray-300 p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-400"
-          />
-          <input
-            type="password"
-            name="password"
-            placeholder="Enter your password"
-            value={formData.password}
-            onChange={handleInputChange}
-            className="w-full border border-gray-300 p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-400"
-          />
+          <div className="mb-3">
+            <input
+              type="email"
+              name="email"
+              placeholder="Enter your email"
+              value={formData.email}
+              onChange={handleInputChange}
+              className={`w-full border p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-400 ${errors.email ? "border-red-500" : "border-gray-300"}`}
+            />
+            {errors.email && (
+              <p className="text-red-600 text-sm mt-1">{errors.email}</p>
+            )}
+          </div>
+
+          <div className="mb-3">
+            <input
+              type="password"
+              name="password"
+              placeholder="Enter your password"
+              value={formData.password}
+              onChange={handleInputChange}
+              className={`w-full border p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-400 ${errors.password ? "border-red-500" : "border-gray-300"}`}
+            />
+            {errors.password && (
+              <p className="text-red-600 text-sm mt-1">{errors.password}</p>
+            )}
+          </div>
 
           <button
             type="submit"
