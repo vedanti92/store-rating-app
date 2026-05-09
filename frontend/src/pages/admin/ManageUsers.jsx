@@ -10,10 +10,12 @@ const ManageUsers = () => {
   const [selectedUser, setSelectedUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [showAddUser, setShowAddUser] = useState(false);
+  const [sortBy, setSortBy] = useState("");
+  const [order, setOrder] = useState("asc");
 
   const fetchUsers = async () => {
     try {
-      const res = await API.get("/admin/users");
+      const res = await API.get(`/admin/users?sortBy=${sortBy}&order=${order}`);
       setUsers(res.data);
     } catch (err) {
       console.log("Error fetching users", err);
@@ -24,7 +26,7 @@ const ManageUsers = () => {
 
   useEffect(() => {
     fetchUsers();
-  }, []);
+  }, [sortBy, order]);
 
   const closeModal = () => setSelectedUser(null);
 
@@ -63,7 +65,6 @@ const ManageUsers = () => {
           <AddUser onClose={() => setShowAddUser(false)} refresh={fetchUsers} />
         )}
 
-        {/* Filters */}
         <div className="mb-8 space-y-4 sm:space-y-0 sm:flex gap-4">
           <input
             type="text"
@@ -80,6 +81,41 @@ const ManageUsers = () => {
               <option value="admin">Admin</option>
               <option value="user">User</option>
               <option value="store_owner">Store Owner</option>
+            </select>
+
+            <div className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-slate-500">
+              ▼
+            </div>
+          </div>
+        </div>
+
+        <div className="flex justify-space-between mb-4">
+          <div className="relative w-48 mr-5">
+            <select
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value)}
+              className="w-full appearance-none rounded-xl border border-slate-300 bg-white px-4 py-3 pr-10 text-sm text-slate-700 shadow-sm transition-all duration-200 hover:border-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
+            >
+              <option value="">Sort By</option>
+              <option value="name">Name</option>
+              <option value="email">Email</option>
+              <option value="address">Address</option>
+              <option value="role">Role</option>
+            </select>
+
+            <div className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-slate-500">
+              ▼
+            </div>
+          </div>
+
+          <div className="relative w-44">
+            <select
+              value={order}
+              onChange={(e) => setOrder(e.target.value)}
+              className="w-full appearance-none rounded-xl border border-slate-300 bg-white px-4 py-3 pr-10 text-sm text-slate-700 shadow-sm transition-all duration-200 hover:border-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
+            >
+              <option value="asc">Ascending</option>
+              <option value="desc">Descending</option>
             </select>
 
             <div className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-slate-500">

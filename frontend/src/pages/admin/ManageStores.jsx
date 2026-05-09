@@ -9,10 +9,14 @@ const ManageStores = () => {
   const [selectedStore, setSelectedStore] = useState(null);
   const [showAddStore, setShowAddStore] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [sortBy, setSortBy] = useState("");
+  const [order, setOrder] = useState("asc");
 
   const fetchStores = async () => {
     try {
-      const res = await API.get("/admin/stores");
+      const res = await API.get(
+        `/admin/stores?sortBy=${sortBy}&order=${order}`,
+      );
       setStores(res.data);
     } catch (err) {
       console.log("Error fetching stores", err);
@@ -23,7 +27,7 @@ const ManageStores = () => {
 
   useEffect(() => {
     fetchStores();
-  }, []);
+  }, [sortBy, order]);
 
   const closeModal = () => setSelectedStore(null);
 
@@ -62,17 +66,48 @@ const ManageStores = () => {
           />
         )}
 
-        {/* Search */}
-        <div className="mb-8">
+        <div className="mb-8 flex flex-col sm:flex-row gap-4">
           <input
             type="text"
             placeholder="Search by name, email, or address..."
-            className="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slate-900 shadow-sm transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
+            className="flex-1 rounded-xl border border-slate-300 px-4 py-3 text-sm text-slate-900 shadow-sm transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
             onChange={(e) => setSearch(e.target.value)}
           />
+
+          <div className="relative w-48">
+            <select
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value)}
+              className="w-full appearance-none rounded-xl border border-slate-300 bg-white px-4 py-3 pr-10 text-sm text-slate-700 shadow-sm transition-all duration-200 hover:border-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
+            >
+              <option value="">Sort By</option>
+              <option value="name">Name</option>
+              <option value="email">Email</option>
+              <option value="address">Address</option>
+              <option value="average_rating">Rating</option>
+            </select>
+
+            <div className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-slate-500">
+              ▼
+            </div>
+          </div>
+
+          <div className="relative w-44">
+            <select
+              value={order}
+              onChange={(e) => setOrder(e.target.value)}
+              className="w-full appearance-none rounded-xl border border-slate-300 bg-white px-4 py-3 pr-10 text-sm text-slate-700 shadow-sm transition-all duration-200 hover:border-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
+            >
+              <option value="asc">Ascending</option>
+              <option value="desc">Descending</option>
+            </select>
+
+            <div className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-slate-500">
+              ▼
+            </div>
+          </div>
         </div>
 
-        {/* Table */}
         <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-md">
           <div className="overflow-x-auto">
             <table className="w-full">
