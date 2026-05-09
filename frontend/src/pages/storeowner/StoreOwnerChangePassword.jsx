@@ -10,13 +10,31 @@ const StoreOwnerChangePassword = () => {
     oldPassword: "",
     newPassword: "",
   });
+  const [errors, setErrors] = useState({});
 
   const handleChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
+    const { name, value } = e.target;
+    setForm({ ...form, [name]: value });
+    setErrors((prev) => ({ ...prev, [name]: "" }));
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    const validation = {};
+    if (!form.oldPassword)
+      validation.oldPassword = "Current password is required.";
+    if (!form.newPassword) validation.newPassword = "New password is required.";
+    else if (form.newPassword.length < 8)
+      validation.newPassword = "New password must be at least 8 characters.";
+    else if (form.newPassword === form.oldPassword)
+      validation.newPassword =
+        "New password must be different from current password.";
+
+    if (Object.keys(validation).length) {
+      setErrors(validation);
+      return;
+    }
 
     try {
       await API.patch("/auth/change-password", form);
@@ -48,9 +66,13 @@ const StoreOwnerChangePassword = () => {
               type="password"
               name="oldPassword"
               placeholder="Enter your current password"
+              value={form.oldPassword}
               onChange={handleChange}
-              className="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slate-900 shadow-sm transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
+              className={`w-full rounded-xl border px-4 py-3 text-sm text-slate-900 shadow-sm transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100 ${errors.oldPassword ? "border-red-500" : "border-slate-300"}`}
             />
+            {errors.oldPassword && (
+              <p className="mt-2 text-sm text-red-600">{errors.oldPassword}</p>
+            )}
           </div>
 
           <div>
@@ -61,9 +83,18 @@ const StoreOwnerChangePassword = () => {
               type="password"
               name="newPassword"
               placeholder="Enter your new password"
+              value={form.newPassword}
               onChange={handleChange}
-              className="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slate-900 shadow-sm transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
+              className={`w-full rounded-xl border px-4 py-3 text-sm text-slate-900 shadow-sm transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100 ${errors.newPassword ? "border-red-500" : "border-slate-300"}`}
             />
+            <div className="mt-2 text-sm text-slate-500 space-y-1">
+              <p>• 8-16 characters</p>
+              <p>• Must include at least one uppercase letter</p>
+              <p>• Must include at least one special character</p>
+            </div>
+            {errors.newPassword && (
+              <p className="mt-2 text-sm text-red-600">{errors.newPassword}</p>
+            )}
           </div>
 
           <button
