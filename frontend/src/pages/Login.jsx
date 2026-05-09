@@ -126,7 +126,7 @@ const Login = () => {
               <input
                 type="password"
                 name="password"
-                placeholder="Enter your password"
+                placeholder="********"
                 value={formData.password}
                 onChange={handleInputChange}
                 className={`w-full rounded-xl border px-4 py-3 text-sm text-slate-900 shadow-sm transition duration-150 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100 ${errors.password ? "border-red-500" : "border-slate-300"}`}
