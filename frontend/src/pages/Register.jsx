@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import toast from "react-hot-toast";
 import API from "../api/axios";
 
 const Register = () => {
@@ -14,6 +15,7 @@ const Register = () => {
 
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+  const [errors, setErrors] = useState({});
 
   const handleInputChange = (e) => {
     setFormData({
@@ -24,17 +26,45 @@ const Register = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setError("");
+    setSuccess("");
+    setErrors({});
+
+    const { name, email, address, password } = formData;
+    const validation = {};
+
+    if (!name) validation.name = "Name is required.";
+    else if (name.length < 20 || name.length > 60)
+      validation.name = "Name must be between 20 and 60 characters.";
+    if (!email) validation.email = "Email is required.";
+    else if (!/^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(email))
+      validation.email = "Please enter a valid email address.";
+    if (!address) validation.address = "Address is required.";
+    else if (address.length > 400)
+      validation.address = "Address cannot exceed 400 characters.";
+    if (!password) validation.password = "Password is required.";
+    else if (!/^(?=.*[A-Z])(?=.*[^A-Za-z0-9]).{8,16}$/.test(password))
+      validation.password = "Password must be 8-16 characters and include at least one uppercase letter and one special character.";
+
+    if (Object.keys(validation).length) {
+      setErrors(validation);
+      toast.error("Please fix the errors and try again.");
+      return;
+    }
 
     try {
       const res = await API.post("/auth/register", formData);
 
       setSuccess(res.data.message || "Registration successful");
+      toast.success("Registration successful. Redirecting to login...");
 
       setTimeout(() => {
-        navigate("/login");
+        navigate("/auth/login");
       }, 1500);
     } catch (error) {
-      setError(error.response?.data?.message || "Registration failed");
+      const message = error.response?.data?.message || "Registration failed";
+      setError(message);
+      toast.error(message);
     }
   };
 
@@ -56,38 +86,61 @@ const Register = () => {
         )}
 
         <form onSubmit={handleSubmit}>
-          <input
-            type="text"
-            name="name"
-            placeholder="Enter your name"
-            value={formData.name}
-            onChange={handleInputChange}
-            className="w-full border border-gray-300 p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-400"
-          />
-          <input
-            type="email"
-            name="email"
-            placeholder="Enter your email"
-            value={formData.email}
-            onChange={handleInputChange}
-            className="w-full border border-gray-300 p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-400"
-          />
-          <input
-            type="text"
-            name="address"
-            placeholder="Enter your address"
-            value={formData.address}
-            onChange={handleInputChange}
-            className="w-full border border-gray-300 p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-400"
-          />
-          <input
-            type="password"
-            name="password"
-            placeholder="Enter your password"
-            value={formData.password}
-            onChange={handleInputChange}
-            className="w-full border border-gray-300 p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-400"
-          />
+          <div className="mb-3">
+            <input
+              type="text"
+              name="name"
+              placeholder="Enter your name"
+              value={formData.name}
+              onChange={handleInputChange}
+              className={`w-full border p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-400 ${errors.name ? "border-red-500" : "border-gray-300"}`}
+            />
+            {errors.name && (
+              <p className="text-red-600 text-sm mt-1">{errors.name}</p>
+            )}
+          </div>
+
+          <div className="mb-3">
+            <input
+              type="email"
+              name="email"
+              placeholder="Enter your email"
+              value={formData.email}
+              onChange={handleInputChange}
+              className={`w-full border p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-400 ${errors.email ? "border-red-500" : "border-gray-300"}`}
+            />
+            {errors.email && (
+              <p className="text-red-600 text-sm mt-1">{errors.email}</p>
+            )}
+          </div>
+
+          <div className="mb-3">
+            <input
+              type="text"
+              name="address"
+              placeholder="Enter your address"
+              value={formData.address}
+              onChange={handleInputChange}
+              className={`w-full border p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-400 ${errors.address ? "border-red-500" : "border-gray-300"}`}
+            />
+            {errors.address && (
+              <p className="text-red-600 text-sm mt-1">{errors.address}</p>
+            )}
+          </div>
+
+          <div className="mb-3">
+            <input
+              type="password"
+              name="password"
+              placeholder="Enter your password"
+              value={formData.password}
+              onChange={handleInputChange}
+              className={`w-full border p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-400 ${errors.password ? "border-red-500" : "border-gray-300"}`}
+            />
+            {errors.password && (
+              <p className="text-red-600 text-sm mt-1">{errors.password}</p>
+            )}
+          </div>
 
           <button
             type="submit"
