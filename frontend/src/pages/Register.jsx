@@ -118,6 +118,9 @@ const Register = () => {
               {errors.name && (
                 <p className="mt-2 text-sm text-red-600">{errors.name}</p>
               )}
+              <div className="mt-2 text-sm text-slate-500 space-y-1">
+                <p>• 20-60 characters</p>
+              </div>
             </div>
 
             <div>
@@ -169,6 +172,11 @@ const Register = () => {
               {errors.password && (
                 <p className="mt-2 text-sm text-red-600">{errors.password}</p>
               )}
+              <div className="mt-2 text-sm text-slate-500 space-y-1">
+                <p>• 8-16 characters</p>
+                <p>• Must include at least one uppercase letter</p>
+                <p>• Must include at least one special character</p>
+              </div>
             </div>
 
             <button
