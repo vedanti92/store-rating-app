@@ -14,11 +14,14 @@ const StoreList = () => {
   const [page, setPage] = useState(1);
   const limit = 5;
 
+  const [sortBy, setSortBy] = useState("");
+  const [order, setOrder] = useState("asc");
+
   const fetchStores = async () => {
     try {
       setLoading(true);
 
-      const res = await API.get("/user/stores");
+      const res = await API.get(`/user/stores?sortBy=${sortBy}&order=${order}`);
       setStores(res.data);
 
       const initialRatings = {};
@@ -36,7 +39,7 @@ const StoreList = () => {
 
   useEffect(() => {
     fetchStores();
-  }, []);
+  }, [sortBy, order]);
 
   const handleRatingChange = (storeId, value) => {
     setRatings((prev) => ({
@@ -54,11 +57,7 @@ const StoreList = () => {
         rating,
       });
 
-      setStores((prev) =>
-        prev.map((store) =>
-          store.id === storeId ? { ...store, userRating: rating } : store,
-        ),
-      );
+      await fetchStores();
 
       toast.success("Rating saved!");
     } catch (err) {
@@ -98,14 +97,46 @@ const StoreList = () => {
           </p>
         </div>
 
-        <div className="mb-8">
+        <div className="mb-8 flex flex-col sm:flex-row gap-4">
           <input
             type="text"
             placeholder="Search stores by name or address..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full rounded-xl border border-slate-300 px-5 py-4 text-sm text-slate-900 shadow-sm transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
+            className="flex-1 rounded-xl border border-slate-300 px-4 py-3 text-sm text-slate-900 shadow-sm transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
           />
+
+          <div className="relative w-48">
+            <select
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value)}
+              className="w-full appearance-none rounded-xl border border-slate-300 bg-white px-4 py-3 pr-10 text-sm text-slate-700 shadow-sm transition-all duration-200 hover:border-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
+            >
+              <option value="">Sort By</option>
+              <option value="name">Name</option>
+              <option value="address">Address</option>
+              <option value="average_rating">Rating</option>
+            </select>
+
+            <div className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-slate-500">
+              ▼
+            </div>
+          </div>
+
+          <div className="relative w-44">
+            <select
+              value={order}
+              onChange={(e) => setOrder(e.target.value)}
+              className="w-full appearance-none rounded-xl border border-slate-300 bg-white px-4 py-3 pr-10 text-sm text-slate-700 shadow-sm transition-all duration-200 hover:border-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
+            >
+              <option value="asc">Ascending</option>
+              <option value="desc">Descending</option>
+            </select>
+
+            <div className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-slate-500">
+              ▼
+            </div>
+          </div>
         </div>
 
         <div className="space-y-4">
