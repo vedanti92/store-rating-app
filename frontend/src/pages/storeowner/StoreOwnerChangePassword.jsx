@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import API from "../../api/axios";
 import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
+import { FaEye, FaEyeSlash } from "react-icons/fa";
 
 const StoreOwnerChangePassword = () => {
   const navigate = useNavigate();
@@ -11,6 +12,8 @@ const StoreOwnerChangePassword = () => {
     newPassword: "",
   });
   const [errors, setErrors] = useState({});
+  const [showOldPassword, setShowOldPassword] = useState(false);
+  const [showNewPassword, setShowNewPassword] = useState(false);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -62,14 +65,23 @@ const StoreOwnerChangePassword = () => {
             <label className="mb-2 block text-sm font-medium text-slate-700">
               Current Password
             </label>
-            <input
-              type="password"
-              name="oldPassword"
-              placeholder="Enter your current password"
-              value={form.oldPassword}
-              onChange={handleChange}
-              className={`w-full rounded-xl border px-4 py-3 text-sm text-slate-900 shadow-sm transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100 ${errors.oldPassword ? "border-red-500" : "border-slate-300"}`}
-            />
+            <div className="relative">
+              <input
+                type={showOldPassword ? "text" : "password"}
+                name="oldPassword"
+                placeholder="Enter your current password"
+                value={form.oldPassword}
+                onChange={handleChange}
+                className={`w-full rounded-xl border px-4 py-3 pr-12 text-sm text-slate-900 shadow-sm transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100 ${errors.oldPassword ? "border-red-500" : "border-slate-300"}`}
+              />
+              <button
+                type="button"
+                onClick={() => setShowOldPassword(!showOldPassword)}
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-700"
+              >
+                {showOldPassword ? <FaEyeSlash size={18} /> : <FaEye size={18} />}
+              </button>
+            </div>
             {errors.oldPassword && (
               <p className="mt-2 text-sm text-red-600">{errors.oldPassword}</p>
             )}
@@ -79,14 +91,23 @@ const StoreOwnerChangePassword = () => {
             <label className="mb-2 block text-sm font-medium text-slate-700">
               New Password
             </label>
-            <input
-              type="password"
-              name="newPassword"
-              placeholder="Enter your new password"
-              value={form.newPassword}
-              onChange={handleChange}
-              className={`w-full rounded-xl border px-4 py-3 text-sm text-slate-900 shadow-sm transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100 ${errors.newPassword ? "border-red-500" : "border-slate-300"}`}
-            />
+            <div className="relative">
+              <input
+                type={showNewPassword ? "text" : "password"}
+                name="newPassword"
+                placeholder="Enter your new password"
+                value={form.newPassword}
+                onChange={handleChange}
+                className={`w-full rounded-xl border px-4 py-3 pr-12 text-sm text-slate-900 shadow-sm transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100 ${errors.newPassword ? "border-red-500" : "border-slate-300"}`}
+              />
+              <button
+                type="button"
+                onClick={() => setShowNewPassword(!showNewPassword)}
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-700"
+              >
+                {showNewPassword ? <FaEyeSlash size={18} /> : <FaEye size={18} />}
+              </button>
+            </div>
             <div className="mt-2 text-sm text-slate-500 space-y-1">
               <p>• 8-16 characters</p>
               <p>• Must include at least one uppercase letter</p>
